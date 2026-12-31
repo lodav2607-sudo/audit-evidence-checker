@@ -1,0 +1,4 @@
+contract_id,vendor_id,currency,limit
+C001,V001,RUB,100000.00
+C002,V002,RUB,100000.00
+C003,V003,RUB,40000.00

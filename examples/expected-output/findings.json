@@ -1,0 +1,187 @@
+{
+  "counts": {
+    "findings": 5,
+    "high": 4,
+    "matched_payments": 6,
+    "medium": 1,
+    "unmatched_payments": 0
+  },
+  "findings": [
+    {
+      "amount": "48000.00",
+      "amount_basis": "Gross recorded group amount; not necessarily loss",
+      "currency": "RUB",
+      "detail": "2 records share the same normalized invoice_no.",
+      "evidence": [
+        {
+          "file": "invoices.csv",
+          "id": "I001",
+          "line": 2
+        },
+        {
+          "file": "invoices.csv",
+          "id": "I002",
+          "line": 3
+        }
+      ],
+      "finding_id": "F-0001",
+      "review_action": "Reconcile against original documents, authorizations and accounting records.",
+      "rule": "DUPLICATE_INVOICE",
+      "severity": "high",
+      "status": "review_required",
+      "title": "Same vendor, currency and normalized invoice number"
+    },
+    {
+      "amount": "1000.00",
+      "amount_basis": "Absolute arithmetic difference",
+      "currency": "RUB",
+      "detail": "Calculated 50000.00; recorded 51000.00.",
+      "evidence": [
+        {
+          "file": "invoices.csv",
+          "id": "I003",
+          "line": 4
+        }
+      ],
+      "finding_id": "F-0002",
+      "review_action": "Reconcile against original documents, authorizations and accounting records.",
+      "rule": "INVOICE_ARITHMETIC",
+      "severity": "medium",
+      "status": "review_required",
+      "title": "Invoice amount differs from quantity × unit price"
+    },
+    {
+      "amount": "5000.00",
+      "amount_basis": "Recorded invoice amount over ceiling",
+      "currency": "RUB",
+      "detail": "Recorded invoices 45000.00 exceed registered ceiling 40000.00.",
+      "evidence": [
+        {
+          "file": "contracts.csv",
+          "id": "C003",
+          "line": 4
+        },
+        {
+          "file": "invoices.csv",
+          "id": "I004",
+          "line": 5
+        }
+      ],
+      "finding_id": "F-0003",
+      "review_action": "Reconcile against original documents, authorizations and accounting records.",
+      "rule": "INVOICE_LIMIT",
+      "severity": "high",
+      "status": "review_required",
+      "title": "Recorded invoices exceed contract ceiling"
+    },
+    {
+      "amount": "45000.00",
+      "amount_basis": "Payments without a matched act in supplied register",
+      "currency": "RUB",
+      "detail": "Matched payments recorded; no matched acceptance act found in input.",
+      "evidence": [
+        {
+          "file": "invoices.csv",
+          "id": "I005",
+          "line": 6
+        },
+        {
+          "file": "payments.csv",
+          "id": "P005",
+          "line": 6
+        }
+      ],
+      "finding_id": "F-0004",
+      "review_action": "Reconcile against original documents, authorizations and accounting records.",
+      "rule": "MISSING_ACT",
+      "severity": "high",
+      "status": "review_required",
+      "title": "Payment recorded without a matching acceptance act"
+    },
+    {
+      "amount": "5000.00",
+      "amount_basis": "Recorded payment amount over ceiling",
+      "currency": "RUB",
+      "detail": "Matched payments 45000.00 exceed registered ceiling 40000.00.",
+      "evidence": [
+        {
+          "file": "contracts.csv",
+          "id": "C003",
+          "line": 4
+        },
+        {
+          "file": "invoices.csv",
+          "id": "I004",
+          "line": 5
+        },
+        {
+          "file": "payments.csv",
+          "id": "P004",
+          "line": 5
+        }
+      ],
+      "finding_id": "F-0005",
+      "review_action": "Reconcile against original documents, authorizations and accounting records.",
+      "rule": "PAYMENT_LIMIT",
+      "severity": "high",
+      "status": "review_required",
+      "title": "Recorded matched payments exceed contract ceiling"
+    }
+  ],
+  "limitations": [
+    "Signals are not proof of wrongdoing, legal breach or financial loss.",
+    "Amounts overlap across signals and must not be added.",
+    "Only supplied CSV registers are considered; originals and completeness require manual verification.",
+    "No foreign exchange, tax treatment, refunds, netting, contract amendments or authorization checks.",
+    "Matching acts are evaluated across the supplied dataset, not as of each payment date; later acceptance does not establish timely acceptance."
+  ],
+  "row_counts": {
+    "acts": 5,
+    "contracts": 3,
+    "invoices": 6,
+    "payments": 6
+  },
+  "rules": {
+    "ACCEPTANCE_GAP": "Payments exceed recorded matching accepted amount",
+    "ACT_EXCEEDS_INVOICE": "Recorded acceptance exceeds invoice amount",
+    "ACT_LINK": "Act invoice missing or vendor/currency does not match",
+    "DUPLICATE_BANK_REF": "Same vendor, currency and normalized bank reference",
+    "DUPLICATE_INVOICE": "Same vendor, currency and normalized invoice number",
+    "INVOICE_ARITHMETIC": "Invoice amount differs from quantity × unit price",
+    "INVOICE_LIMIT": "Recorded invoices exceed contract ceiling",
+    "INVOICE_LINK": "Invoice contract missing or vendor/currency does not match",
+    "MISSING_ACT": "Payment recorded without a matching acceptance act",
+    "OVERPAID_INVOICE": "Recorded matched payments exceed invoice amount",
+    "PAYMENT_LIMIT": "Recorded matched payments exceed contract ceiling",
+    "PAYMENT_LINK": "Payment invoice missing or vendor/currency does not match"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "bytes": 108,
+      "file": "contracts.csv",
+      "rows": 3,
+      "sha256": "f3550038f70b30305e12bd85280ce0a49ac3ee051362ae7e430d3dd49b1d13fa"
+    },
+    {
+      "bytes": 414,
+      "file": "invoices.csv",
+      "rows": 6,
+      "sha256": "bd3c1097bc28a372c98c3092bf8aca5e83d6f2c47fe8e140c28b8a1b96058aae"
+    },
+    {
+      "bytes": 253,
+      "file": "acts.csv",
+      "rows": 5,
+      "sha256": "bf3b34100411587a89d2faf3aae57180c3f4fb7287d135a01384dac98e856bbf"
+    },
+    {
+      "bytes": 338,
+      "file": "payments.csv",
+      "rows": 6,
+      "sha256": "9fa3b98f0291bd4ff62c86984e5f1cda85a24ccb8b1e95962e67450ddef2a19d"
+    }
+  ],
+  "tool": "audit-evidence-checker",
+  "version": "0.1.0"
+}
